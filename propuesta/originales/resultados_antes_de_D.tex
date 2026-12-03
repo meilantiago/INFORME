@@ -1,0 +1,118 @@
+\section{Resultados}\label{sec:resultados}
+
+Todas las mediciones de esta sección se realizaron en el INTI con el firmware final. Primero se caracteriza el encoder por sí solo y se analiza el error de seguimiento que informa en secuencias de pasos. Después se contrasta el movimiento del carro medido con el interferómetro, primero a la escala de un paso y luego a lo largo de secuencias completas.
+
+\subsection{Caracterización del encoder}\label{sec:res_encoder}
+
+Se realizaron cinco barridos de caracterización en distintas posiciones del recorrido. En cada muestra, el ángulo del motor se obtiene del campo comandado dividido por los 50 pares de polos, y el ángulo que debería leer el encoder es 30 veces ese valor más una constante, ajustada por separado en cada sentido. La diferencia entre el ángulo leído y el esperado es el error del barrido, que se expresa en grados de encoder: un grado de encoder equivale a \(1/30\) de grado de motor, es decir a \(0{,}46\,\mu\mathrm{m}\) de carro.
+
+Un encoder ideal daría exactamente 30 períodos por vuelta, sin saltos ni indicaciones de campo débil, y un error nulo. En los cinco barridos se midieron entre \(29{,}998\) y \(30{,}006\) períodos por vuelta y ningún salto, y el indicador de campo débil se activó en el \(0{,}1\) y el \(0{,}2\,\%\) de las muestras en dos de ellos y en ninguna en los otros tres. El encoder no pierde ni gana períodos en ningún punto de la rueda, lo que confirma que el sensor quedó en la región de campo suficiente prevista por la simulación.
+
+El error, en cambio, no es nulo. Su valor RMS fue de \(11\) a \(14^\circ\) de encoder, es decir de \(5\) a \(6\,\mu\mathrm{m}\) de carro, con excursiones de \(56\) a \(74^\circ\) de pico a pico. La mayor parte corresponde a una ondulación que se repite una vez por imán, 60 veces por vuelta, a la que se suman componentes de una a cuatro veces por vuelta, de \(3\) a \(7^\circ\). La primera indica que el campo de la rueda real no gira de un imán al siguiente tan uniformemente como en la simulación, posiblemente por diferencias entre imanes y por la tolerancia de posición del sensor; las segundas son compatibles con una leve excentricidad de la rueda.
+
+Lo que permite corregir este error es que se repite. Entre dos vueltas consecutivas en un mismo sentido, la correlación entre las curvas de error fue de \(0{,}995\) a \(0{,}997\), con una diferencia de apenas \(1^\circ\) RMS. Entre la ida y la vuelta, en cambio, las curvas aparecen corridas, porque el error se mide contra el campo comandado y el rotor va atrasado respecto de él, hacia un lado en cada sentido. Al desplazar la curva de vuelta en el equivalente a unos \(35^\circ\) eléctricos de atraso por sentido, la correlación entre ida y vuelta pasa de \(0{,}06\) a alrededor de \(0{,}6\). Lo que resta refleja que el atraso cambia a lo largo de la vuelta, una propiedad del motor y su carga y no del encoder. Por eso la calibración promedia ambos sentidos, y por eso la no linealidad medida en estos barridos es una cota superior de la del encoder.
+
+\subsection{Error de seguimiento según el encoder}\label{sec:res_pasos}
+
+Para evaluar el lazo y contrastarlo luego con el interferómetro se analizaron en detalle las seis secuencias de pasos de la Tabla~\ref{tab:secuencias}, que en lo que sigue se identifican por su letra. La secuencia A es la de pasos más chicos. B, C y D son idas y vueltas de \(1\,\mu\mathrm{m}\) con pasos de \(20\,\mathrm{nm}\): C repite a B seis minutos después, desplazada \(0{,}6\,\mu\mathrm{m}\), y D usa el doble de espera. E recorre \(10\,\mu\mathrm{m}\) desde el origen, y F, la más larga, \(50\,\mu\mathrm{m}\) de ida y vuelta lejos de él, durante una hora; el medidor dejó de responder cuando la vuelta llevaba \(36{,}5\,\mu\mathrm{m}\). Además se midieron otras diecinueve secuencias, con pasos de \(10\) a \(50\,\mathrm{nm}\) y esperas de \(0{,}2\) a \(2\,\mathrm{s}\), que se usan solo para evaluar el efecto de la espera.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Secuencias de pasos analizadas. La posición es la distancia al origen al comenzar, y la duración incluye, en cada punto, la espera en reposo y la lectura del medidor.}
+    \label{tab:secuencias}
+    \begin{tabular}{cccccccc}
+        \hline
+        Secuencia & Posición & Paso & Puntos & Recorrido & Espera & Duración & Figuras \\
+        \hline
+        A & \(3\,\mathrm{mm}\) & \(1\,\mathrm{nm}\) & 121 & \(120\,\mathrm{nm}\) & \(0{,}3\,\mathrm{s}\) & \(53\,\mathrm{s}\) & \ref{fig:res_encoder}a, \ref{fig:res_pasos_carro}a \\
+        B & \(1\,\mathrm{mm}\) & \(20\,\mathrm{nm}\) & 101 & \(1\,\mu\mathrm{m}\) ida y vuelta & \(2\,\mathrm{s}\) & \(3{,}6\,\mathrm{min}\) & \ref{fig:res_encoder}b, \ref{fig:res_pasos_carro}b, \ref{fig:res_interf}b y d \\
+        C & \(1\,\mathrm{mm}\) & \(20\,\mathrm{nm}\) & 101 & \(1\,\mu\mathrm{m}\) ida y vuelta & \(2\,\mathrm{s}\) & \(3{,}6\,\mathrm{min}\) & \ref{fig:res_pasos_carro}b \\
+        D & \(2\,\mathrm{mm}\) & \(20\,\mathrm{nm}\) & 101 & \(1\,\mu\mathrm{m}\) ida y vuelta & \(4\,\mathrm{s}\) & \(6{,}9\,\mathrm{min}\) & \ref{fig:res_pasos_carro}b \\
+        E & \(0\,\mathrm{mm}\) & \(10\,\mathrm{nm}\) & 1001 & \(10\,\mu\mathrm{m}\) & \(0{,}3\,\mathrm{s}\) & \(7{,}2\,\mathrm{min}\) & \ref{fig:res_pasos_carro}b, \ref{fig:res_interf}a y c \\
+        F & \(127{,}5\,\mathrm{mm}\) & \(10\,\mathrm{nm}\) & 8653 & \(50\,\mu\mathrm{m}\) ida y vuelta & \(0{,}3\,\mathrm{s}\) & \(64\,\mathrm{min}\) & -- \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La Figura~\ref{fig:res_encoder} muestra dos de estas secuencias tal como las registró el encoder. En el panel (a) se grafican la posición comandada y la del encoder en los primeros pasos de la secuencia A, y en el (b) el error de seguimiento \(e_t\) en cada punto de la secuencia B. Si el lazo resolviera cada paso, la posición del encoder debería reproducir la escalera comandada y el error debería quedar en torno a cero.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/res_encoder_pasos.pdf}
+    \caption{Secuencias A y B registradas por el encoder. (a) Primeros 40 de los 121 pasos de la secuencia A, en sentido hacia el origen: posición comandada y posición del encoder, con su desvío estándar en la ventana de lectura como barra de error. (b) Error de seguimiento \(e_t = x_c - x_e\) en cada punto de la secuencia B.}
+    \label{fig:res_encoder}
+\end{figure}
+
+En la secuencia A, la posición del encoder sigue a la comandada paso a paso. En sus 121 puntos el error de seguimiento fue de \(0{,}33\,\mathrm{nm}\) RMS, menor que el desvío del encoder dentro de cada ventana de lectura, de \(0{,}66\,\mathrm{nm}\). En la secuencia B el error se mantiene acotado en todo el recorrido, pero no en torno a cero: vale en promedio \(-3{,}5\,\mathrm{nm}\) en la ida y \(+3{,}3\,\mathrm{nm}\) en la vuelta, con una dispersión de \(1{,}2\,\mathrm{nm}\) en cada sentido. En la secuencia D, con el doble de espera, ese corrimiento desaparece y el error es de \(0{,}35\,\mathrm{nm}\) RMS.
+
+El signo del error en B indica que en cada sentido el motor se pasa unos nanómetros del objetivo y queda retenido allí por la fricción estática, ya que cerca del objetivo la fuerza que pide el lazo es demasiado pequeña para volver. Es coherente con el sobrepaso que presenta el lazo ante pasos pequeños, en los que la integral del controlador de velocidad, que es la que despega el carro, acumula más de lo necesario. Con una espera más larga, el lazo alcanza a corregir ese residuo.
+
+El conjunto de las veinticinco secuencias confirma que la espera es la variable que más pesa. Cerca del origen, con pasos de \(10\,\mathrm{nm}\) y esperas de \(0{,}2\) a \(0{,}3\,\mathrm{s}\), el error fue de \(10\) a \(47\,\mathrm{nm}\) RMS, con un desvío dentro de la ventana de \(2\) a \(3\,\mathrm{nm}\), señal de que el motor todavía no se había asentado; con \(2\,\mathrm{s}\) bajó a entre \(1{,}7\) y \(10\,\mathrm{nm}\) RMS. La espera necesaria depende además del tamaño del paso y del lugar del recorrido: en la secuencia A, con pasos de \(1\,\mathrm{nm}\), y en la F, con pasos de \(10\,\mathrm{nm}\) a \(127{,}5\,\mathrm{mm}\), alcanzaron \(0{,}3\,\mathrm{s}\) para un error menor a \(2\,\mathrm{nm}\) RMS, que en F se mantuvo durante toda la hora. En síntesis, según su propio encoder el lazo distingue posiciones separadas por un nanómetro y, una vez asentado, deja al motor a menos de un nanómetro del objetivo.
+
+\subsection{Posición del carro según el interferómetro}\label{sec:res_xi}
+
+La potencia del interferómetro se convirtió en una posición del carro \(x_i\) según lo descripto en la Sección~\ref{sec:michelson}. En cada tramo recorrido en un solo sentido, la fase se obtuvo del arcocoseno de la potencia normalizada entre las envolventes de máximos y mínimos, sumando \(\pi\) en cada extremo, y se pasó a posición a razón de \(316\,\mathrm{nm}\) por franja. En las idas y vueltas, la vuelta se empalmó con el último punto de la ida, y se descartaron las lecturas espurias de unos \(1{,}6\,\mu\mathrm{W}\) que el medidor entrega ocasionalmente. Como la fase se toma siempre avanzando en el sentido comandado, \(x_i\) representa el movimiento neto del carro.
+
+El piso de esta medición se estimó con un registro del medidor con el carro en reposo. El ruido entre lecturas consecutivas fue de \(0{,}09\,\mu\mathrm{W}\), que con una amplitud de franja típica de \(11\,\mu\mathrm{W}\) equivale a \(0{,}4\,\mathrm{nm}\) en el flanco de la franja, donde la sensibilidad es máxima. El mismo registro muestra que, aun con el carro quieto, la potencia varía lentamente: llevada a desplazamiento, la variación equivale a una tendencia de unos \(1{,}5\,\mathrm{nm/s}\), mientras la posición del encoder fluctúa en apenas \(1\,\mathrm{nm}\). A este movimiento aparente se lo denomina deriva. El interferómetro no mide la posición del espejo en sí sino la diferencia de camino óptico entre sus brazos, y cualquier cambio de esa diferencia se interpreta como un desplazamiento. La deriva es despreciable en un paso, pero se acumula: en las secuencias de tres a siete minutos de la Tabla~\ref{tab:secuencias} llega a varios cientos de nanómetros.
+
+\subsection{Avance del carro paso a paso}\label{sec:res_pasos_carro}
+
+La Figura~\ref{fig:res_pasos_carro} examina el movimiento del carro a la escala de un paso. El panel (a) muestra la potencia en función de la posición del encoder en la secuencia A, que recorre \(120\,\mathrm{nm}\), menos de media franja; si el carro acompañara al encoder, la potencia debería variar de forma suave y monótona. El panel (b) compara, para los pasos de las secuencias B a E que caen en el flanco de la franja, donde la reconstrucción es confiable, el avance del carro según el interferómetro y el del motor según el encoder, ambos divididos por el paso comandado. Si el carro acompañara cada paso, ambas distribuciones serían angostas y estarían centradas en 1.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/res_pasos_carro.pdf}
+    \caption{Movimiento del carro a la escala de un paso. (a) Potencia del interferómetro en la secuencia A, recorrida de derecha a izquierda, con un ajuste lineal. (b) Distribución del avance por paso, dividido por el paso comandado, según el encoder y según el interferómetro, para los 641 pasos de las secuencias B a E ubicados en el flanco de la franja. La línea de trazos marca el paso comandado.}
+    \label{fig:res_pasos_carro}
+\end{figure}
+
+En la secuencia A, la potencia sigue en promedio al encoder, con un coeficiente de correlación de \(0{,}84\), pero no de forma suave: avanza por mesetas y saltos. El apartamiento respecto del ajuste lineal es de \(2{,}7\,\mu\mathrm{W}\) RMS, unos \(20\,\mathrm{nm}\), contra menos de \(1\,\mathrm{nm}\) de ruido del medidor, y entre dos lecturas consecutivas, separadas por \(0{,}45\,\mathrm{s}\), la potencia llega a cambiar \(5\,\mu\mathrm{W}\), más de \(20\,\mathrm{nm}\) de desplazamiento. En ese lapso la deriva aporta menos de \(1\,\mathrm{nm}\), de modo que los saltos son movimientos del carro. Mientras el encoder registra pasos de \(1\,\mathrm{nm}\) con un error de \(0{,}5\,\mathrm{nm}\), el carro permanece quieto durante varios pasos y luego avanza de golpe decenas de nanómetros, el comportamiento característico del deslizamiento intermitente por fricción. La deriva acumulada en los \(53\,\mathrm{s}\) de la secuencia, en cambio, sí es comparable al recorrido, por lo que la pendiente media de este panel no se usa para estimar la escala.
+
+Lo mismo se observa en los pasos de \(10\) y \(20\,\mathrm{nm}\) (Figura~\ref{fig:res_pasos_carro}(b)). El avance del motor según el encoder se concentra en torno al comandado: el \(80\,\%\) de los pasos queda entre \(0{,}76\) y \(1{,}15\) veces su valor. El del carro, en cambio, se reparte entre \(0{,}17\) y \(1{,}6\) veces el comandado en el mismo \(80\,\%\) de los casos; en el \(15\,\%\) de los pasos el carro avanzó menos de un cuarto de lo pedido, y en el \(4\,\%\), más del doble. La mediana del carro, de \(0{,}66\), está dominada por la secuencia E, que aporta 503 de los 641 pasos y cuya escala media se analiza en la sección siguiente. La deriva, de uno a tres nanómetros por paso, desplaza levemente esta distribución pero no puede explicar su ancho.
+
+Por último, se buscó si los pasos en que el carro se aparta del encoder dejan alguna huella en las señales del lazo. Para cada tramo de un solo sentido se calculó la correlación de rangos entre el apartamiento \(|\Delta x_i - \Delta x_e|\) y, por un lado, el error de seguimiento y, por otro, el desvío del encoder en la ventana de lectura. De las 14 correlaciones, solo 3 resultaron significativas al \(5\,\%\), y no todas con el mismo signo, lo que es compatible con el azar. Los saltos del carro no se reflejan en el encoder: forman parte del error \(e_m\).
+
+\subsection{Escala, deriva e histéresis}\label{sec:res_interf}
+
+La Figura~\ref{fig:res_interf} muestra el movimiento del carro a lo largo de dos secuencias completas, la E en la columna izquierda y la B en la derecha. En la fila superior se grafica la potencia en función de la posición del encoder, y en la inferior la posición del carro reconstruida a partir de ella. Si el carro siguiera al encoder de forma rígida, la potencia sería una senoide de período constante igual a \(316\,\mathrm{nm}\) de encoder, \(x_i\) en función de \(x_e\) sería una recta de pendiente 1, y las curvas de ida y de vuelta se superpondrían.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/res_interferometro.pdf}
+    \caption{Medición interferométrica de las secuencias E y B. (a) Potencia en función de la posición del encoder en la secuencia E, y (c) posición del carro reconstruida a partir de ella. (b) Potencia en la secuencia B, y (d) posición del carro con la deriva descontada, junto con el ajuste de la Ec.~\eqref{eq:modelo_xi}. En línea de trazos, la pendiente 1 que correspondería a un carro que sigue exactamente al encoder.}
+    \label{fig:res_interf}
+\end{figure}
+
+En la secuencia E, las franjas se resuelven con decenas de puntos cada una (Figura~\ref{fig:res_interf}(a)), lo que confirma de forma independiente que el carro avanza en incrementos muy inferiores a una franja. Pero la posición reconstruida no sigue la recta de pendiente 1 (Figura~\ref{fig:res_interf}(c)): crece con una pendiente de \(0{,}57\) durante los primeros \(8\,\mu\mathrm{m}\) y de \(1{,}27\) en los dos últimos, tramo en el que además el error de seguimiento pasó a oscilar hasta unos \(30\,\mathrm{nm}\). Con un avance medio de \(23\,\mathrm{nm/s}\), una deriva como la medida en reposo cambia la pendiente en apenas \(0{,}06\), de modo que este apartamiento corresponde al carro. En la secuencia B (Figura~\ref{fig:res_interf}(b)), las curvas de potencia de ida y de vuelta aparecen corridas entre sí, y las pendientes de \(x_i\) en función de \(x_e\) dan \(1{,}13\) en la ida y \(0{,}87\) en la vuelta.
+
+En las idas y vueltas pueden separarse tres efectos, porque \(x_e\) invierte su sentido y el tiempo no. El primero es la escala \(s\), el avance del carro por unidad de avance del encoder. El segundo es la deriva, que suma un término \(d\,t\): como en la ida \(x_e\) crece con el tiempo y en la vuelta decrece, la deriva aumenta la pendiente aparente de la ida y reduce la de la vuelta en la misma cantidad. El tercero es la histéresis o juego de la transmisión: al invertir el sentido, el motor primero tiene que deshacer la deformación elástica del acople y el husillo y vencer la fricción estática antes de que el carro empiece a moverse en el sentido contrario, de modo que las curvas de ida y de vuelta quedan desplazadas entre sí una distancia \(h\). Las secuencias B, C y D se ajustaron con el modelo
+\begin{equation}
+    x_i = s\,x_e + d\,t + h\,\sigma + c,
+    \label{eq:modelo_xi}
+\end{equation}
+donde \(\sigma = +1/2\) en la ida y \(-1/2\) en la vuelta, y \(c\) es una constante. Los resultados se resumen en la Tabla~\ref{tab:modelo}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Ajuste de la Ec.~\eqref{eq:modelo_xi} en las idas y vueltas de la Tabla~\ref{tab:secuencias}. La deriva acumulada es \(d\) por la duración de la secuencia.}
+    \label{tab:modelo}
+    \begin{tabular}{cccccc}
+        \hline
+        Secuencia & Escala \(s\) & Deriva \(d\) [nm/s] & Histéresis \(h\) [nm] & Residuo [nm] & Deriva acumulada [nm] \\
+        \hline
+        B & \(1{,}00 \pm 0{,}01\) & \(1{,}2 \pm 0{,}1\) & \(127 \pm 17\) & 43 & 260 \\
+        C & \(1{,}18 \pm 0{,}01\) & \(0{,}63 \pm 0{,}08\) & \(112 \pm 10\) & 25 & 130 \\
+        D & \(0{,}68 \pm 0{,}01\) & \(1{,}28 \pm 0{,}03\) & \(-2 \pm 7\) & 17 & 530 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La deriva ajustada, de \(0{,}6\) a \(1{,}3\,\mathrm{nm/s}\), es del orden de la medida en reposo, lo que respalda el modelo. En la secuencia B, el promedio de las pendientes de ida y de vuelta ya daba \(1{,}00\), y el ajuste lo confirma: descontada la deriva (Figura~\ref{fig:res_interf}(d)), el carro avanza en promedio lo mismo que el encoder. Lo que separa ida y vuelta es una histéresis de \(127 \pm 17\,\mathrm{nm}\), de magnitud similar en la secuencia C: al invertir el sentido, el motor recorre unos \(120\,\mathrm{nm}\) antes de que el carro empiece a acompañarlo. En la secuencia D, en cambio, no se detecta histéresis, y la deriva acumulada en sus casi siete minutos explica prácticamente toda la diferencia de unos \(500\,\mathrm{nm}\) entre el punto de partida y el de llegada. Con estos datos no es posible saber si la ausencia de juego en D se debe a la espera más larga o a la posición.
+
+La escala, en cambio, cambia de una secuencia a otra: \(1{,}00\) en B, \(1{,}18\) en C, \(0{,}68\) en D y \(0{,}57\) en los primeros micrómetros de E. La secuencia F, que recorre \(50\,\mu\mathrm{m}\) y vuelve por el mismo tramo, permite ver de dónde proviene esa diferencia. Reconstruida de la misma manera, su escala calculada en tramos de \(1\,\mu\mathrm{m}\) varía entre \(0{,}4\) y \(2\), pero lo hace de forma parecida en la ida y en la vuelta, aunque la vuelta pase por cada punto hasta \(54\) minutos después: la correlación entre ambas es de \(0{,}71\). Un error en el conteo de franjas no se repetiría en el mismo lugar en los dos sentidos, de modo que la escala depende, en buena parte, de la posición del carro. Por eso el modelo de la Ec.~\eqref{eq:modelo_xi}, que supone una escala única, no describe a F (su residuo es de \(900\,\mathrm{nm}\)), y por eso B y C, desplazadas \(0{,}6\,\mu\mathrm{m}\) entre sí, no tienen por qué dar la misma escala.
+
+Las fuentes conocidas de un error de escala uniforme quedan descartadas por su tamaño: el error de coseno exigiría desalineaciones de decenas de grados, y el error de paso del husillo y la dilatación térmica cambian la escala en partes por millón sobre un micrómetro. Una variación repetible a lo largo de unos pocos micrómetros apunta en cambio a la transmisión y a la guía. Puede deberse a irregularidades del husillo y la tuerca, o a un cabeceo del carro que cambia a lo largo de la guía: si el haz no incide a la altura del punto que arrastra la tuerca, el cabeceo desplaza el espejo en el producto del ángulo por esa separación (error de Abbe), por ejemplo \(300\,\mathrm{nm}\) para \(10\,\mu\mathrm{rad}\) y \(30\,\mathrm{mm}\). También puede contribuir la parte de la no linealidad del encoder que la calibración no corrigió, que antes de calibrar era de varios micrómetros (Sección~\ref{sec:res_encoder}). En la secuencia E puede sumarse una interacción con el tope mecánico, ya que comenzó en el punto que la búsqueda del origen fija contra él. \pendiente{Confirmar si el carro quedaba en contacto con el tope al comenzar la secuencia E.} Con los datos disponibles no es posible distinguir entre estas causas.
+
+En síntesis, el lazo cerrado sobre el encoder del motor resuelve y mantiene posiciones a escala nanométrica, pero el carro solo lo acompaña en promedio: a la escala de un paso avanza de forma intermitente, al invertir el sentido presenta un juego de unos \(120\,\mathrm{nm}\), y su avance respecto del encoder varía con la posición, entre \(0{,}4\) y \(2\) veces en tramos de un micrómetro. Todos estos efectos forman parte de \(e_m\), son invisibles para el encoder y superan en uno a dos órdenes de magnitud al error de seguimiento.

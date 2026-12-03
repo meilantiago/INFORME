@@ -1,0 +1,10 @@
+indice,pasada,sentido,objetivo_mm,pos_encoder_mm,error_nm,desvio_encoder_nm,n_encoder,t_s,t_quieto_s,potencia,potencia_W,potencia_dBm
+# μMachining, test de potencia contra posición en pasos (interfaz umachining), 2026-11-27 14:07:44
+# parámetros: inicio=132.000984 mm, fin=132.005984 mm, paso=10 nm, velocidad=2 mm/s, espera quieto=1000 ms, ida y vuelta=no, repeticiones=1, puntos=501
+# HP: HP 8152A · HEWLETT PACKARD,8152A,0,REV 2.0 · canal A (HP81520A) · GPIB0::30::INSTR
+# configuración del HP: promediación 200 ms · 633 nm · rango automático · W
+# columnas: objetivo_mm = destino del G1; pos_encoder_mm = promedio del encoder mientras el HP medía (los últimos 200 ms antes del pedido, hasta la respuesta); error_nm = pos_encoder - objetivo; desvio_encoder_nm = desvío del encoder en esa ventana; n_encoder = muestras de telemetría (1 kHz)
+# t_s = llegada de la lectura en s desde el inicio del test (reloj de la PC); t_quieto_s = cuánto llevaba quieto el perfil al llegar la lectura (reloj de la placa)
+# potencia = lo que mandó el equipo, en W; potencia_W y potencia_dBm = la misma convertida
+0,1,ida,132.000984,132.0009970,13.01,2.21,342,1.167,1.148,1.296000e-05,1.296000e-05,-18.8739
+# interrumpido: detenido por el usuario; 1 de 501 puntos en 2 s
