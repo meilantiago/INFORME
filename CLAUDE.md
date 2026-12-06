@@ -54,6 +54,15 @@ RP2040 a 250 MHz; TB6612 con PWM a 20 kHz, en modo tensión, amplitud 0,8; MT683
 - El epígrafe del mapa de CV aclara que los tonos oscuros son CV menor (los autores creen que el director leyó mal el gráfico).
 - Pendiente: foto del eje (`\pendiente` en 2.1); esquema del interferómetro mejorado en Inkscape con la lente entre divisor y detector (los autores no pasaron el SVG); párrafo de uso de IA (lo escriben los autores a mano); decidir qué figuras de Resultados sacar (no sacar nada sin que lo decidan); µ en cursiva y leyenda que tapa una barra en las figuras de matplotlib. Sigue en 15 páginas.
 
+## Cambios del 06/12/2026 (pedido de los autores)
+
+- **Se sacó la secuencia de pasos de 1 nm entera** (figura `ap_secuencia_A`, su párrafo, sus filas en las tablas y el "1 nm" de Conclusiones, que ahora dice 10 nm). Los autores no entendían el análisis de potencia.
+- **Letras nuevas (mandan sobre las de abajo):** A = `145336` (ida y vuelta a 1 mm, 2 s), B = `145942`, C = `150447` (la de referencia, `SEC_PRINCIPAL`), D = `114236` (desde el origen), E = `121631` (50 µm a 127,5 mm). Los nombres de archivo y labels siguen con las letras viejas: `ap_secuencia_B` / `fig:ap_B` es la secuencia A y `ap_secuencia_F` / `fig:ap_F` es la E. Las letras de `TODAS` en `fig_resultados.py` siguen siendo las viejas.
+- 3.5 reescrita para que cada resultado tenga una figura que lo respalde y siga esperado → observado → interpretación. Se quitaron números sin figura (las diecinueve secuencias cortas, el desvío de 2,4 nm, los residuos 43/25/17 nm).
+- La figura de E (`ap_secuencia_F`) quedó con un solo panel, x_i − x_e con la línea de "carro que sigue al encoder"; se sacó la "escala local". La escala de E se da en tramos de 5 µm: 0,5 a 1,3 (robusto al punto de inicio; en tramos de 1 µm era ruidosa).
+- Overleaf no deja subir archivos desde este flujo: el PDF nuevo de la figura lo suben los autores a mano en `figuras/`.
+- Pedido general: "No mencionar resultados sin un gráfico que respalde", y escribir más humano y comprensible.
+
 ## Estado al 01/12/2026
 
 - Introducción: escrita, con simulaciones ampliadas (pedido de los autores), teoría del Michelson y errores e_t, e_m y e.

@@ -587,33 +587,18 @@ def figura_apendice_B():
     guardar(fig, "ap_secuencia_B")
 
 
-def figura_apendice_F(ventana_nm=1000):
-    """Secuencia F: carro menos encoder y escala local, en la ida y en la vuelta."""
+def figura_apendice_F():
+    """Secuencia E del informe (F en los nombres de archivo): carro menos encoder, en la ida y en la vuelta."""
     partes = xi_de_secuencia(SEC_LARGA)
-    fig, axs = plt.subplots(1, 2, figsize=(ANCHO_TEXTO, 2.4), gridspec_kw={"wspace": 0.32})
-    bordes = np.arange(0, 50001, ventana_nm)
+    fig, ax = plt.subplots(figsize=(ANCHO_TEXTO, 2.3))
     for q in partes:
-        axs[0].plot(q["xe"] / 1e3, (q["xi"] - q["xe"]) / 1e3, lw=0.8, color=COLORES[q["s"]], label=q["s"])
-        c, e = [], []
-        for a_, b_ in zip(bordes[:-1], bordes[1:]):
-            m = (q["xe"] >= a_) & (q["xe"] < b_)
-            if q["xe"][m].size and q["xe"][m].min() < a_ + 0.1 * ventana_nm and q["xe"][m].max() > b_ - 0.1 * ventana_nm:
-                c.append((a_ + b_) / 2e3)
-                e.append(np.polyfit(q["xe"][m], q["xi"][m], 1)[0])
-        axs[1].plot(c, e, "o-", ms=2.2, lw=0.7, color=COLORES[q["s"]], label=q["s"])
-    axs[0].axhline(0, color="black", lw=0.5)
-    axs[0].set_xlabel(r"$x_e - x_0$ [$\mu$m]")
-    axs[0].set_ylabel(r"$x_i - x_e$ [$\mu$m]")
-    axs[0].legend(loc="lower left", fontsize=7.5)
-    titulo(axs[0], "carro menos encoder")
-    axs[1].axhline(1, color=COLORES["gris"], ls="--", lw=0.8)
-    axs[1].set_xlabel(r"$x_e - x_0$ [$\mu$m]")
-    axs[1].set_ylabel("escala local")
-    axs[1].legend(loc="upper center", bbox_to_anchor=(0.64, 1.0), fontsize=7.5)
-    titulo(axs[1], r"escala en tramos de 1 $\mu$m")
-    for ax, l in zip(axs, "ab"):
-        rotulo_panel(ax, l)
-        coma_decimal(ax)
+        ax.plot(q["xe"] / 1e3, (q["xi"] - q["xe"]) / 1e3, lw=0.9, color=COLORES[q["s"]], label=q["s"])
+    ax.axhline(0, color=COLORES["gris"], ls="--", lw=0.8, label="carro que sigue al encoder")
+    ax.set_xlabel(r"$x_e - x_0$ [$\mathrm{\mu}$m]")
+    ax.set_ylabel(r"$x_i - x_e$ [$\mathrm{\mu}$m]")
+    ax.set_xlim(-1, 51)
+    ax.legend(loc="lower left", fontsize=7.5)
+    coma_decimal(ax)
     guardar(fig, "ap_secuencia_F")
 
 
@@ -626,9 +611,7 @@ if __name__ == "__main__":
     resumen_interferometro()
     figura_interferometro()
     pasos_carro()
-    pasos_1nm()
     figura_pasos_carro()
     tabla_secuencias()
-    figura_apendice_A()
     figura_apendice_B()
     figura_apendice_F()
