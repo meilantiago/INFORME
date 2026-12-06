@@ -2,16 +2,22 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{wrapfig}
+\usepackage[section]{placeins}
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, uncertainty-mode=separate, per-mode=symbol,
+         range-phrase={ a }, range-units=single, list-units=single,
+         list-final-separator={ y }, list-pair-separator={ y }, product-units=single}
 
 % Marca en rojo lo que falta completar; buscar "\pendiente" antes de entregar.
 \newcommand{\pendiente}[1]{\textcolor{red}{[#1]}}
@@ -39,13 +45,11 @@
 
 \begin{thebibliography}{99}
 \bibitem{gattass2008} R. R. Gattass y E. Mazur, \textit{Femtosecond laser micromachining in transparent materials}, Nature Photonics \textbf{2}, 219--225 (2008).
-\bibitem{mms} 0x23, \textit{MicroManipulatorStepper}, repositorio de código abierto, \url{https://github.com/0x23/MicroManipulatorStepper}.
+\bibitem{mms} 0x23, \textit{Open Micro-Manipulator}, repositorio de código abierto MicroManipulatorStepper, \url{https://github.com/0x23/MicroManipulatorStepper}.
 \bibitem{mt6835} MagnTek, \textit{MT6835: 21-bit high resolution magnetic angle sensor}, hoja de datos.
 \bibitem{magpylib} M. Ortner y L. G. Coliado Bandeira, \textit{Magpylib: A free Python package for magnetic field computation}, SoftwareX \textbf{11}, 100466 (2020).
 \bibitem{hughes} A. Hughes y B. Drury, \textit{Electric Motors and Drives: Fundamentals, Types and Applications}, 5th Ed., Newnes, 2019.
 \bibitem{hecht} E. Hecht, \textit{Optics}, 5th Ed., Pearson, 2017.
-\bibitem{bobroff} N. Bobroff, \textit{Recent advances in displacement measuring interferometry}, Measurement Science and Technology \textbf{4}, 907--926 (1993).
-\bibitem{heydemann} P. L. M. Heydemann, \textit{Determination and correction of quadrature fringe measurement errors in interferometers}, Applied Optics \textbf{20}, 3382--3384 (1981).
 \bibitem{leach} R. Leach, \textit{Fundamental Principles of Engineering Nanometrology}, 2nd Ed., Elsevier, 2014.
 \end{thebibliography}
 
