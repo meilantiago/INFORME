@@ -1,0 +1,96 @@
+/* Paleta tomada de las figuras del informe (estilo.py):
+   azul = encoder / motor, rojo = interferómetro / carro.
+   Fondo blanco como el de los gráficos; noche grafito para las oscuras. */
+:root {
+  --ink: #15171A;
+  --paper: #FFFFFF;
+  --alt: #EEEEEC;
+  --soft: #5B5F66;
+  --rule: #15171A;
+  --enc: #1F5FA8;
+  --int: #C0392B;
+  --night: #15171A;
+  --ink-d: #F3F3F1;
+  --soft-d: #A7ABB2;
+  --rule-d: #4A4E55;
+  --enc-d: #8AB0EC;
+  --int-d: #F2786A;
+}
+
+body { font-family: 'Geist', Arial, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+}
+section.dark { background: var(--night); color: var(--ink-d); }
+section.alt { background: var(--alt); }
+
+h1 { font-family: 'Geist', Arial, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+
+.head { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font-size: 26px; font-weight: 500; line-height: 1.2; color: var(--soft); }
+.dark .eyebrow { color: var(--soft-d); }
+.title { font-family: 'Geist', Arial, sans-serif; font-size: 64px; font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; color: var(--ink); }
+.dark .title { color: var(--ink-d); }
+
+.lead { font-size: 36px; line-height: 1.35; color: var(--ink); }
+.dark .lead { color: var(--ink-d); }
+.body { font-size: 30px; line-height: 1.45; color: var(--soft); }
+.dark .body { color: var(--soft-d); }
+.cap { font-size: 24px; line-height: 1.35; color: var(--soft); }
+.dark .cap { color: var(--soft-d); }
+.hl { color: var(--ink); font-weight: 600; }
+.dark .hl { color: var(--ink-d); }
+
+.row { display: flex; flex-direction: row; gap: 64px; flex: 1; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 28px; flex: 1; min-width: 0; }
+.col.narrow { flex: 0 0 560px; }
+.col.center { justify-content: center; }
+
+.fig { background: #FFFFFF; border-radius: 2px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
+.fig img { width: 100%; object-fit: contain; }
+.photo { border-radius: 2px; object-fit: cover; }
+
+/* Números grandes. */
+.big { font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.dark .big { color: var(--ink-d); }
+
+/* Tarjetas planas: una regla arriba, sin caja. */
+.card { border-top: 2px solid var(--rule); padding: 24px 0 0; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+.dark .card { border-top-color: var(--rule-d); }
+.card .k { font-size: 64px; font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.dark .card .k { color: var(--ink-d); }
+.card .k.w { letter-spacing: -0.01em; }
+.card .k.soft { color: var(--soft); }
+.dark .card .k.soft { color: var(--soft-d); }
+.card .t { font-size: 28px; line-height: 1.35; color: var(--soft); }
+.dark .card .t { color: var(--soft-d); }
+
+.ph { border: 3px dashed #A0A3A8; border-radius: 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 32px; box-sizing: border-box; background: transparent; }
+.ph .pht { font-size: 32px; font-weight: 600; color: var(--soft); text-align: center; }
+.ph .phs { font-size: 24px; color: var(--soft); text-align: center; }
+
+.chain { display: flex; flex-direction: row; align-items: center; gap: 24px; }
+.node { border: 2px solid var(--ink); padding: 20px 32px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.node .n1 { font-size: 40px; font-weight: 600; color: var(--ink); }
+.node .n2 { font-size: 24px; color: var(--soft); }
+.chain x-shape { width: 72px; height: 32px; background: var(--ink); }
+
+/* Colores con significado: encoder (azul) e interferómetro (rojo). */
+.enc, .hl.enc, .card .k.enc, .big.enc { color: var(--enc); }
+.int, .hl.int, .card .k.int, .big.int { color: var(--int); }
+.dark .enc, .dark .hl.enc, .dark .card .k.enc, .dark .big.enc { color: var(--enc-d); }
+.dark .int, .dark .hl.int, .dark .card .k.int, .dark .big.int { color: var(--int-d); }
+
+.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+
+.fragment { opacity: 0; transition: opacity 400ms ease; }
+.fragment.visible { opacity: 1; }
